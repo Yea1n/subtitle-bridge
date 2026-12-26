@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "小魔女字幕",
+  "version": "0.1.0",
+  "description": "搜索字幕来源，并将外挂字幕加载到当前视频。",
+  "permissions": ["activeTab", "scripting", "storage", "offscreen"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "action": {
+    "default_title": "搜索并加载字幕",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html"
+}

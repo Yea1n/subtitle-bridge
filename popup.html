@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>小魔女字幕</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">字</span>
+          <h1>小魔女字幕</h1>
+        </div>
+        <button id="options-button" class="btn btn-ghost" type="button" title="配置其他字幕来源（可选）">来源设置</button>
+      </header>
+
+      <p id="page-title" class="page-title muted">正在读取当前标签页…</p>
+      <p id="popup-help" class="muted">输入番号搜索字幕，选择匹配结果后加载简体中文字幕。关闭弹窗后，搜索和下载仍会继续。</p>
+      <label for="query">视频番号</label>
+      <div class="search-row">
+        <input id="query" type="search" autocomplete="off" placeholder="例如：MIDA-669">
+        <button id="search-button" class="btn btn-primary" type="button">搜索</button>
+      </div>
+      <label class="file-label" for="subtitle-file">或选择本地字幕文件</label>
+      <input id="subtitle-file" type="file" accept=".srt,.vtt,text/vtt,application/x-subrip">
+      <section id="offset-panel" class="offset-panel" hidden aria-label="字幕时间轴偏移">
+        <div class="offset-heading">
+          <strong>字幕时间轴</strong>
+          <span id="offset-value" class="offset-value">0 秒</span>
+        </div>
+        <p class="offset-help">正值延后 · 负值提前</p>
+        <div class="offset-buttons">
+          <button type="button" data-offset="-10">−10秒</button>
+          <button type="button" data-offset="-1">−1秒</button>
+          <button type="button" data-offset="1">+1秒</button>
+          <button type="button" data-offset="10">+10秒</button>
+          <button type="button" data-offset="0">归零</button>
+        </div>
+      </section>
+      <div class="status-row">
+        <p id="status" role="status" class="status"></p>
+        <button id="cancel-task" class="btn btn-cancel" type="button" hidden>取消任务</button>
+      </div>
+      <section id="results" aria-live="polite"></section>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

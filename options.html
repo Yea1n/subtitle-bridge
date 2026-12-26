@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>小魔女字幕 · 来源设置</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="page-header">
+        <div class="brand-mark" aria-hidden="true">字</div>
+        <div>
+          <p class="eyebrow">小魔女字幕</p>
+          <h1>其他字幕来源</h1>
+        </div>
+      </header>
+
+      <section class="panel intro">
+        <h2>添加你信任的字幕站</h2>
+        <p>SubtitleCat 已内置，无需在这里添加。搜索地址需要包含 <code>{query}</code>，它会被替换为视频番号。只有在你允许自动访问的来源上配置适配器。</p>
+      </section>
+
+      <section class="panel">
+        <form id="source-form">
+          <div class="grid">
+            <div class="field">
+              <label for="name">来源名称</label>
+              <input id="name" required placeholder="例如：我的字幕站">
+            </div>
+            <div class="field">
+              <label for="type">返回内容类型</label>
+              <select id="type">
+                <option value="html">网页 HTML</option>
+                <option value="json">JSON 接口</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="search-url">搜索地址模板</label>
+            <input id="search-url" type="url" required placeholder="https://example.org/search?q={query}">
+            <small>地址中必须包含 <code>{query}</code>。</small>
+          </div>
+
+          <div id="html-fields">
+            <div class="grid">
+              <div class="field">
+                <label for="result-selector">结果项 CSS 选择器</label>
+                <input id="result-selector" placeholder=".result">
+              </div>
+              <div class="field">
+                <label for="title-selector">标题选择器</label>
+                <input id="title-selector" placeholder="a.title">
+              </div>
+              <div class="field">
+                <label for="link-selector">字幕链接选择器</label>
+                <input id="link-selector" placeholder="a.download">
+              </div>
+              <div class="field">
+                <label for="language-selector">语言选择器（可选）</label>
+                <input id="language-selector" placeholder=".language">
+              </div>
+            </div>
+          </div>
+
+          <div id="json-fields" hidden>
+            <p class="hint">JSON 返回数组，或包含 <code>results</code> 数组的对象；字段默认值如下。</p>
+            <div class="grid">
+              <div class="field">
+                <label for="title-field">标题字段</label>
+                <input id="title-field" value="title">
+              </div>
+              <div class="field">
+                <label for="url-field">字幕地址字段</label>
+                <input id="url-field" value="url">
+              </div>
+              <div class="field">
+                <label for="language-field">语言字段</label>
+                <input id="language-field" value="language">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <p id="status" role="status" aria-live="polite"></p>
+            <button class="btn-primary" type="submit">添加来源</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel source-panel">
+        <div class="section-heading">
+          <h2>已配置来源</h2>
+          <span class="section-badge">可选</span>
+        </div>
+        <div id="sources"></div>
+      </section>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>
