@@ -1,3 +1,5 @@
+<<<<<<< HEAD
+
 # 小魔女字幕
 
 一个 Chrome / Edge Manifest V3 扩展，仅在 HTTPS 的 `missav.ws` 视频页面读取页面并挂载字幕。扩展会扫描 URL 路径片段提取番号，例如从 `/dm91/sone-473-english-subtitle` 提取 `SONE-473`，从 `/mida-597-uncensored-leak` 提取 `MIDA-597`，或从 `/fc2-ppv-4833155` 提取 `FC2-PPV-4833155`。
